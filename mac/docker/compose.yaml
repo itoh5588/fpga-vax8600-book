@@ -1,0 +1,30 @@
+# VAX 8600 on Arty S7 (itoh5588/dec_vax) を Mac (Apple Silicon) でビルドする。
+# dec_vax の直下に docker/ を置き、docker/ で:
+#   docker compose run --rm vivado make -C arty mig
+#   docker compose run --rm vivado make -C arty bit NIC=none VMB=43bsd/work/vmb.exe
+#   docker compose run --rm sim make -C arty simb NIC=none      # Verilator
+# 構成と端末は Mac 側で行う (README.md)。Docker Desktop for Mac は
+# コンテナに USB を渡せない。
+services:
+  vivado:
+    build: ./vivado
+    image: vax8600-vivado:2025.2
+    platform: linux/amd64
+    working_dir: /work
+    volumes:
+      - ..:/work
+      # Vivado 本体 (install.sh で入れる)。既定は named volume。約 51 GB あり、
+      # Docker の仮想ディスクに入りきらないことが多いので、.env の XILINX_DIR
+      # で Mac 側のフォルダ (APFS) にする (.env.example)
+      - ${XILINX_DIR:-xilinx}:/tools/Xilinx
+    environment:
+      # arty/Makefile の VIVADO_SETTINGS をコンテナの中の場所に差し替える
+      MAKEFLAGS: VIVADO_SETTINGS=/tools/Xilinx/2025.2/Vivado/settings64.sh
+  sim:
+    build: ./sim
+    image: vax8600-sim:24.04
+    working_dir: /work
+    volumes:
+      - ..:/work
+volumes:
+  xilinx:
