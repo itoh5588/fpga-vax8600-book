@@ -1,9 +1,10 @@
 # 『れがしーなOS達: FPGAで動かす VAX 8600 と 4.3BSD・VMS』サポートページ
 
-伊藤明雄 著『れがしーなOS達: FPGAで動かす VAX 8600 と 4.3BSD・VMS』（2026年12月28日 第1版第1刷発行予定）のサポートページです。お知らせ、正誤表、Web 付録、本書に出てくるリンクの一覧を載せています。
+伊藤明雄 著『れがしーなOS達: FPGAで動かす VAX 8600 と 4.3BSD・VMS』（2026年12月28日 第1版第1刷発行予定）のサポートページです。お知らせ、正誤表、本書のコマンドをまとめたスクリプトの案内、Web 付録、本書に出てくるリンクの一覧を載せています。
 
 - [お知らせ](#お知らせ)
 - [正誤表](ERRATA.md)
+- [本書のコマンドを入力せずに使う](#本書のコマンドを入力せずに使う)
 - [Web 付録　Mac（Apple Silicon）で使う](mac/README.md)
 - [誤りや質問を知らせる](#誤りや質問を知らせる)
 - [リンク集](#リンク集)
@@ -12,8 +13,32 @@
 
 新しいものを上に書きます。
 
+- 2026-12-21　[本書のコマンドを入力せずに使う](#本書のコマンドを入力せずに使う)方法の説明を加えました。
 - 2026-12-20　サポートページと[配布ファイル（book-v1）](https://github.com/itoh5588/dec_vax/releases/tag/book-v1)を公開しました。本は 2026年12月28日に発行の予定です。
 - 2026-12-20　[Web 付録「Mac（Apple Silicon）で使う」](mac/README.md)を公開しました。本書は Windows 11 の PC を前提に書いていますが、同じことを Mac で行う方法をまとめました。回路を自分でビルドするための docker のキットもあります。
+
+## 本書のコマンドを入力せずに使う
+
+本書に出てくるコマンドを、節ごとに一つのファイルにまとめた [book-scripts](https://github.com/itoh5588/dec_vax/tree/book-v1/book-scripts) を用意しています。PC で使うコマンドはスクリプトになっているので、一つずつ入力しなくても、ファイルを実行すれば進められます。ファイル名は `Chapter03-1-download-bit.ps1` のように、本の章と、その中の順番に合わせてあります。
+
+| ファイルの末尾 | 使い方 |
+| --- | --- |
+| `.ps1` | Windows の PowerShell で実行する |
+| `.sh` | Ubuntu の端末で実行する |
+| `.tcl` | Vivado の Tcl Console で `source` する |
+| `-43bsd.txt`、`-vms.txt` | 4.3BSD と VMS に打つ行の一覧。スクリプトではないので、見ながら一行ずつ打つ |
+
+4.3BSD と VMS に打つ行は、端末に貼り付けないでください。基板のコンソールは一度に 1 文字しか受け取れないので、文字が落ちることがあります。
+
+まとめて取得するには、[ZIP ファイル](https://github.com/itoh5588/dec_vax/archive/refs/tags/book-v1.zip)をダウンロードして展開し、中の `book-scripts` フォルダーを開きます。第3章の手順でソースを取得した場合は、`~/dec_vax/book-scripts` にあります。
+
+PowerShell でスクリプトの実行が止められるときは、`book-scripts` フォルダーで次のように実行します。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Chapter03-1-download-bit.ps1
+```
+
+カードの装置名など、環境によって違う値は引数で渡します。ファイルの一覧と注意は、[book-scripts の説明](https://github.com/itoh5588/dec_vax/blob/book-v1/book-scripts/README.md)にあります。
 
 ## 誤りや質問を知らせる
 
