@@ -1,8 +1,10 @@
 # 『れがしーなOS達: FPGAで動かす VAX 8600 と 4.3BSD・VMS』サポートページ
 
-伊藤明雄 著『れがしーなOS達: FPGAで動かす VAX 8600 と 4.3BSD・VMS』（2026年12月28日 第1版第1刷発行予定）のサポートページです。お知らせ、正誤表、本書のコマンドをまとめたスクリプトの案内、Web 付録、本書に出てくるリンクの一覧を載せています。
+伊藤明雄 著『れがしーなOS達: FPGAで動かす VAX 8600 と 4.3BSD・VMS』（2026年12月28日 第1版第1刷発行）のサポートページです。お知らせ、正誤表、本書のコマンドをまとめたスクリプトの案内、Web 付録、本書に出てくるリンクの一覧を載せています。
 
-<img src="cover.jpg" width="300" alt="『れがしーなOS達: FPGAで動かす VAX 8600 と 4.3BSD・VMS』の表紙。VAX-11/780 のロゴの写真と、Arty S7 の基板の写真が上下に並ぶ">
+<a href="https://www.amazon.co.jp/dp/B0HXZ92F2Q"><img src="cover.jpg" width="300" alt="『れがしーなOS達: FPGAで動かす VAX 8600 と 4.3BSD・VMS』の表紙。VAX-11/780 のロゴの写真と、Arty S7 の基板の写真が上下に並ぶ"></a>
+
+本書は Kindle 版で読めます：[Amazon.co.jp の本書のページ](https://www.amazon.co.jp/dp/B0HXZ92F2Q)
 
 - [お知らせ](#お知らせ)
 - [正誤表](ERRATA.md)
@@ -15,6 +17,7 @@
 
 新しいものを上に書きます。
 
+- 2026-12-28　第1版第1刷を発行しました。[Amazon.co.jp の本書のページ](https://www.amazon.co.jp/dp/B0HXZ92F2Q)で販売しています。
 - 2026-12-21　[本書のコマンドを入力せずに使う](#本書のコマンドを入力せずに使う)方法の説明を加えました。
 - 2026-12-20　サポートページと[配布ファイル（book-v1）](https://github.com/itoh5588/dec_vax/releases/tag/book-v1)を公開しました。本は 2026年12月28日に発行の予定です。
 - 2026-12-20　[Web 付録「Mac（Apple Silicon）で使う」](mac/README.md)を公開しました。本書は Windows 11 の PC を前提に書いていますが、同じことを Mac で行う方法をまとめました。回路を自分でビルドするための docker のキットもあります。
